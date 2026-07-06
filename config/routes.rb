@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   namespace :employee do # grouped under /employee
     get "dashboard", to: "dashboard#index", as: :dashboard
     resources :movies, except: [ :show ]
+    resources :screenings, except: [ :show ]
   end
 
   root "movies#index"

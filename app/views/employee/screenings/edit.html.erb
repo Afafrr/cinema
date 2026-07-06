@@ -1,0 +1,35 @@
+<% content_for :title, "Editing screening" %>
+  <% form_input = 'flex flex-col items-start' %>
+
+<div class="md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Editing screening</h1>
+  <%= link_to "Back to screenings", employee_screenings_path, class: "btn btn-secondary sm:w-auto mb-4" %>
+
+
+  <%= form_with model: [ :employee, @screening ], class: "space-y-4" do |form| %>
+    <div class="<%= form_input %>">
+      <%= form.label :movie_id, "Movie" %>
+      <%= form.collection_select :movie_id, @movies, :id, :title, prompt: "Choose a movie" %>
+    </div>
+
+    <div class="<%= form_input %>">
+      <%= form.label :room_id, "Room" %>
+      <%= form.collection_select :room_id, @rooms, :id, :name, prompt: "Choose a room" %>
+    </div>
+
+    <div class="<%= form_input %>">
+      <%= form.label :starts_at, "Starts at" %>
+      <%= form.datetime_field :starts_at %>
+    </div>
+
+    <div class="<%= form_input %>">
+      <%= form.label :price, "Price" %>
+      <%= form.number_field :price, min: 1 %>
+    </div>
+
+    <div class="inline">
+      <%= form.submit class: "btn btn-primary w-full sm:w-auto" %>
+    </div>
+  <% end %>
+
+</div>
